@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore ChefAdvisor, Group 06's Android recipe project for home cooks, and the engineering decisions behind it."
+    />
+    <title>ChefAdvisor | COMP 3350 project</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#overview">Skip to overview</a>
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="#top"
+          ><span class="mark" aria-hidden="true">C</span> ChefAdvisor</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a><a href="#features">Features</a
+          ><a href="#team">Team</a><a href="#postmortem">Postmortem</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="overview">
+        <div class="wrap section hero-layout">
+          <div>
+            <p class="label">ChefAdvisor · Android recipe app</p>
+            <h1>What can I cook <em>tonight?</em></h1>
+            <p class="intro">Find recipes that fit your pantry, your budget and the time you have for dinner.</p>
+            <a class="button" href="#demo">Watch the demo</a>
+          </div>
+          <aside class="recipe" aria-label="Example recipe">
+            <div class="slip">
+              <p class="ticket">Recipe card</p>
+              <h2>Tomato toast</h2>
+              <p class="meta">1 serving · 10 minutes</p>
+              <ul class="ingredients">
+                <li>Bread <span>2 slices</span></li>
+                <li>Tomato <span>1 medium</span></li>
+                <li>Olive oil <span>1 tsp</span></li>
+              </ul>
+              <p class="recipe-note">Toast the bread, top with sliced tomato and finish with a drizzle of olive oil.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="vision">
+        <div class="wrap section">
+          <h2>Vision statement</h2>
+          <div class="vision-copy">
+            <p>ChefAdvisor is a recipe application that helps students, beginner cooks, and meal planners find, prepare, and manage meals based on the ingredients, budget, time, and cooking experience they actually have.</p>
+            <p>ChefAdvisor is created for people who want to cook at home but face real obstacles that stop them from doing so with confidence. It is made for three main groups of people. The first group is students who have limited money and need meals that are both affordable and filling. The second group is beginner cooks who want to learn step by step, without feeling overwhelmed by complicated recipes made for experienced cooks. The third group is people who prepare meals in advance and want to get the most value from the food they buy. Although these three groups have different needs, they share the same basic problem: existing recipe resources do not consider their personal situation.</p>
+            <p>The student browsing for dinner recipes on the internet would encounter the same recipes a person with more money, more experience in the kitchen, and more stocked up ingredients would find. The problem with many of the recipe websites is that the recipes offered there consider only the aesthetics of the dish and not the reality for the one who needs to cook it.</p>
+            <p>For students, it might happen that the recipe uses a large number of ingredients, is expensive, produces too much food. For beginners, it might be hard to use many recipes since it assumes that the person is familiar with cooking basics and can substitute ingredients, recognize when the dish is ready. For the ones who prefer to cook ahead of time, finding good-value-for-money recipes might also take time as it requires comparisons of many different aspects of different recipes. ChefAdvisor exists to solve these problems directly.</p>
+            <p>Moreover, the app solves the other prevalent issue, which is that people have food at home, yet they are unsure about what they could prepare with the food available. It leads to an unnecessary purchase of groceries, unrecalled items, and even waste of food before consumption.</p>
+            <p>The app allows users not only to import and search through recipes, making it easy to find the exact meal you want to eat but also to track the ingredients they have available, allowing users to find recipes they already have the ingredients to cook without needing to go buy them, and can scale recipes for smaller servings or limited ingredients. ChefAdvisor make it easy to plan delicious meals while using ingredients you already own, helping prevent food waste, reduce meal prep costs, and making home cooking a breeze.</p>
+            <p>The success of ChefAdvisor will be measured through two ways, both ways using objective user activity. The first way involves logging how often the user logs into the app per week, since signs of consistent use indicates they enjoy cooking with the app. Users logging into the app at least 4 times a week indicates they enjoy using the app. The second way involves users to prepare an average of at least seven recipes during their first two weeks of using the application.</p>
+            <p>In addition, at least 60% of active users should use the ingredient-based recipe search at least once, and at least 50% should save, rate, or favourite a recipe within their first two weeks.</p>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="demo">
+        <div class="wrap section">
+          <h2 id="demo-title">ChefAdvisor demo</h2>
+          <video controls playsinline preload="metadata" aria-labelledby="demo-title">
+            <source src="demo.mp4" type="video/mp4" />
+            <a href="demo.mp4">Download the ChefAdvisor demo</a>
+          </video>
+        </div>
+      </section>
+      <section class="wrap section">
+        <p class="label">Intended users</p>
+        <h2>Who’s cooking?</h2>
+        <div class="columns">
+          <article>
+            <h3>Students</h3>
+            <p>
+              Compare recipe costs and put groceries already on hand toward an
+              affordable dinner.
+            </p>
+          </article>
+          <article>
+            <h3>Beginner cooks</h3>
+            <p>
+              Check the ingredient list before starting, then follow each
+              preparation step in order.
+            </p>
+          </article>
+          <article>
+            <h3>Meal planners</h3>
+            <p>
+              Keep a pantry inventory and see which ingredients a recipe still
+              needs before making a shopping list.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="band" id="features">
+        <div class="wrap section">
+          <p class="label">App features</p>
+          <h2>From pantry to plate</h2>
+          <dl class="rows">
+            <div>
+              <dt>Keep track of ingredients</dt>
+              <dd>
+                Add, edit and remove pantry items with quantities and units.
+                Check a recipe against the pantry to spot missing ingredients.
+              </dd>
+            </div>
+            <div>
+              <dt>Find a meal</dt>
+              <dd>
+                Search recipes by name or ingredient and sort the results by
+                total ingredient cost.
+              </dd>
+            </div>
+            <div>
+              <dt>Build a recipe collection</dt>
+              <dd>
+                Create a recipe, edit its ingredient list and consult
+                preparation steps. Keep favourites in a personal list for
+                another day.
+              </dd>
+            </div>
+            <div>
+              <dt>Set up a cook’s profile</dt>
+              <dd>
+                Sign up, log in and record cooking experience, budget and
+                allergies. Each account has its own pantry and favourites.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap section" id="team">
+        <p class="label">Project team</p>
+        <h2>The team and contributions</h2>
+
+        <dl class="rows team">
+          <div>
+            <dt>Pham Anh Khoa Ha</dt>
+            <dd>
+              <ul>
+                <li>Built sign-up and profile creation, including the Android forms and the logic behind them.</li>
+                <li>Added checks for missing pantry ingredients and let users sort recipes by total ingredient cost.</li>
+                <li>Tested sign-up, profile creation and pantry interactions, and verified that saved recipes survived an app restart.</li>
+              </ul>
+              <p><strong>Technical skills learned</strong></p>
+              <ul>
+                <li>Learned to build forms in Android Studio by connecting sign-up and profile fields to validation that gives users feedback on their input.</li>
+                <li>Wrote UI tests for interactions on screen and integration tests to check that saved data was still available after the app restarted.</li>
+                <li>Learned to apply the Factory pattern to keep object creation separate from the code that uses those objects.</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Andre Lisandro Cruz Ibarra</dt>
+            <dd>
+              <ul>
+                <li>Implemented login and authentication for existing accounts.</li>
+                <li>Built a personal favourites list for each user and shared screen code between the favourites and recipe lists.</li>
+                <li>Implemented recipe comment and rating logic and wrote automated tests for ratings and favourites.</li>
+              </ul>
+              <p><strong>Technical skills learned</strong></p>
+              <ul>
+                <li>Applied the Strategy pattern to replace a long chain of conditionals with small validation rules that can be reused and extended independently.</li>
+                <li>Moved behaviour shared by the recipe and favourites screens into an abstract base class so each screen only defines what makes it different.</li>
+                <li>Turned user stories and acceptance criteria into Espresso UI tests that check what users see and can do on screen.</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Chris Nichol</dt>
+            <dd>
+              <ul>
+                <li>Built the shared SQLite database service and moved its database helper to AndroidX.</li>
+                <li>Implemented SQLite and in-memory storage for user profiles, allergies, favorites, and pantry.</li>
+                <li>Linked stored pantry items and favourite recipes to individual user accounts.</li>
+              </ul>
+              <p><strong>Technical skills learned</strong></p>
+              <ul>
+                <li>Learned to design a persistence system that supports existing object types and can accommodate new ones.</li>
+                <li>Used the Facade and Adapter patterns to make persistence easier for other developers to use and extend.</li>
+                <li>Practiced dependency inversion and interface segregation to keep persistence independent of other application layers.</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Kamil Bona</dt>
+            <dd>
+              <ul>
+                <li>Built SQLite and in-memory storage for recipes, ingredients and preparation steps.</li>
+                <li>Implemented SQLite storage for recipe comments.</li>
+                <li>Wrote integration tests for recipe storage and fixed how recipes were loaded from SQLite.</li>
+              </ul>
+              <p><strong>Technical skills learned</strong></p>
+              <ul>
+                <li>Gained hands-on experience with Git by merging teammates’ changes and resolving conflicts when edits overlapped.</li>
+                <li>Used the DBHelper pattern to centralize database access for recipe storage.</li>
+                <li>Created build profiles that let the team select either SQLite or fake storage when building the app.</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Denis Chermakov</dt>
+            <dd>
+              <ul>
+                <li>Built the pantry screen so users could add, edit and remove ingredients.</li>
+                <li>Added recipe search by name or ingredient and fixed selection and sorting in filtered results.</li>
+              </ul>
+              <p><strong>Technical skills learned</strong></p>
+              <ul>
+                <li>On a first team software project, learned to break a feature into shared tasks, communicate progress and coordinate changes when one task depended on another.</li>
+                <li>Learned to build screens in Android Studio by connecting pantry controls and search results to user actions and keeping the selected ingredient consistent as the list changed.</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="journal" id="postmortem">
+        <div class="wrap section">
+          <p class="label">Development postmortem</p>
+          <h2>What we learned building ChefAdvisor</h2>
+ 
+          </p>
+          <div class="columns notes">
+            <article>
+              <h3>Setting limits on recipe inputs</h3>
+              <p>
+                A cook could paste a whole paragraph into the recipe name field
+                or enter a long string of digits for an ingredient amount.
+                We added length limits to recipe names, ingredient names,
+                amounts and prices. Each field now limits what the cook can
+                enter as they type or paste.
+              </p>
+              <p class="follow-up">
+                Next time we build a form, we’ll decide what each field should
+                accept before we test it. For a name field, that means trying
+                a name at the limit and then adding one more character.
+              </p>
+            </article>
+            <article>
+              <h3>Cleaning up repeated code</h3>
+              <p>
+                In <code>AppContainer</code>, we kept repeating the same steps
+                to set up storage. Recipes and ingredients both needed storage,
+                and in each case we wrote out how to create the SQLite version
+                and the fake version we used for testing.
+              </p>
+              <p class="follow-up">
+                We moved that work into two factories. One creates storage that
+                saves data in SQLite. The other creates fake storage that keeps
+                data in memory. Now <code>AppContainer</code> asks the chosen
+                factory for the storage it needs. When we change how fake
+                storage works, we know where to make the change.
+              </p>
+            </article>
+            <article>
+              <h3>Managing our time</h3>
+              <p>
+                We started Iteration 1 about a week before it was due. In the
+                last few hours, we were still sorting out a Gradle version
+                problem. We had little time left to see what happened if someone
+                left an ingredient amount blank.
+              </p>
+              <p class="follow-up">
+                In Iteration 2, we started within a few days of getting the
+                assignment and set our own deadlines for tasks. Our first merge
+                request came two weeks before the due date, compared with one
+                week in Iteration 1. We finished more features, but the biggest
+                help was having time to try them together and fix problems
+                before handing in the app.
+              </p>
+            </article>
+            <article>
+              <h3>How we organized the app</h3>
+              <p>
+                We split ChefAdvisor into three layers. When someone adds a
+                recipe, the screen collects the name they typed. The logic
+                layer checks that the name is valid, and the storage layer
+                saves the recipe. This gave us a clear place to make changes.
+                For example, we could change the rule for a valid recipe name
+                without having to change how recipes are saved.
+              </p>
+            </article>
+            <article>
+              <h3>What we’d change if we started over</h3>
+              <p>
+                In the first week, we’d check which Gradle version the course
+                requires and build the app with it. That would have caught the
+                version problem while we still had time to fix it.
+              </p>
+              <p class="follow-up">
+                We’d also test one feature from start to finish early on. For
+                example, we could add a recipe, close the app, and check that
+                the recipe was still there when we opened it again. That would
+                tell us whether the screen, logic, and storage worked together
+                before we built more features on top of them.
+              </p>
+            </article>
+            <article>
+              <h3>How we planned work together</h3>
+              <p>
+                One course practice we got better at was planning as a team.
+                In Iteration 1, we didn’t talk much before we started coding.
+                It was hard to tell whether we all had the same idea of how a
+                feature should work.
+              </p>
+              <p class="follow-up">
+                In later iterations, we talked through each feature first.
+                We agreed on what it should do and checked that everyone
+                understood how their part fit into the app. That gave us a
+                chance to clear up questions while we were still planning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

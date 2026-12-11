@@ -1,0 +1,64 @@
+Make a static website (html, css)
+Required Content
+1. Project Overview
+Vision statement
+ChefAdvisor is a recipe application that helps students, beginner cooks, and meal planners find, prepare, and manage meals based on the ingredients, budget, time, and cooking experience they actually have.
+ChefAdvisor is created for people who want to cook at home but face real obstacles that stop them from doing so with confidence. It is made for three main groups of people. The first group is students who have limited money and need meals that are both affordable and filling. The second group is beginner cooks who want to learn step by step, without feeling overwhelmed by complicated recipes made for experienced cooks. The third group is people who prepare meals in advance and want to get the most value from the food they buy. Although these three groups have different needs, they share the same basic problem: existing recipe resources do not consider their personal situation.
+The student browsing for dinner recipes on the internet would encounter the same recipes a person with more money, more experience in the kitchen, and more stocked up ingredients would find. The problem with many of the recipe websites is that the recipes offered there consider only the aesthetics of the dish and not the reality for the one who needs to cook it. For students, it might happen that the recipe uses a large number of ingredients, is expensive, produces too much food. For beginners, it might be hard to use many recipes since it assumes that the person is familiar with cooking basics and can substitute ingredients, recognize when the dish is ready. For the ones who prefer to cook ahead of time, finding good-value-for-money recipes might also take time as it requires comparisons of many different aspects of different recipes. ChefAdvisor exists to solve these problems directly.
+Moreover, the app solves the other prevalent issue, which is that people have food at home, yet they are unsure about what they could prepare with the food available. It leads to an unnecessary purchase of groceries, unrecalled items, and even waste of food before consumption. The app allows users not only to import and search through recipes, making it easy to find the exact meal you want to eat but also to track the ingredients they have available, allowing users to find recipes they already have the ingredients to cook without needing to go buy them, and can scale recipes for smaller servings or limited ingredients. ChefAdvisor make it easy to plan delicious meals while using ingredients you already own, helping prevent food waste, reduce meal prep costs, and making home cooking a breeze.
+The success of ChefAdvisor will be measured through two ways, both ways using objective user activity. The first way involves logging how often the user logs into the app per week, since signs of consistent use indicates they enjoy cooking with the app. Users logging into the app at least 4 times a week indicates they enjoy using the app. The second way involves users to prepare an average of at least seven recipes during their first two weeks of using the application. In addition, at least 60% of active users should use the ingredient-based recipe search at least once, and at least 50% should save, rate, or favourite a recipe within their first two weeks.
+
+
+Description of intended users
+Overview of major features
+Team members and contributions
+Specific technical skills gained by each team member
+2. Product Demonstration (Don't need to do this part)
+A screen recording demonstrating major features
+Clear walkthrough of primary user flows
+Demonstration should match the functionality described above
+You may use the Android emulator recorder or any other screen capture tool.
+
+3. Development Postmortem
+Provide a thoughtful reflection on your development process.
+
+Discuss both strengths and weaknesses. This reflection will not negatively impact your grade.
+
+Include discussion of the improvement area identified after your Iteration 2 retrospective:
+
+What changed?
+Was the improvement successful?
+What evidence supports that?
+
+I. Making the recipe list easier to test
+
+In Iteration 2, some of our services had to find their own storage before they could do any work. That made a small task, like testing the recipe list with just two recipes, harder than it needed to be. In Iteration 3, we moved the setup into AppContainer. When it creates RecipeListService, it passes in the storage that the service will use. This is how we used dependency injection.
+
+The change helped because we could choose the storage for each test. For a quick test, we could give the service a few recipes in memory. To check whether a recipe was still there after restarting the app, we could use SQLite. Both cases used the same recipe list code.
+
+II. Cleaning up repeated code
+
+in the app container, previously, it is repeated blocks of code to create persistences that violate DRY 
+=> added 2 factories that create real and fake
+
+III. Managing our time
+
+We started Iteration 1 about a week before the deadline. In the last few hours, we were still trying to fix a Gradle version problem. That left us little time to try things a user might do, like leaving an ingredient amount blank.
+
+In Iteration 2, we started within a few days of getting the assignment and set our own deadlines for tasks. Our first merge request came two weeks before the due date. In Iteration 1, it came only one week before. Starting earlier gave us time to put the features together and try them as a user would. We finished more features that iteration, and we had time to check how they worked together before handing them in.
+
+You may also choose several of the following topics (pick 3 of them that ):
+
+Overall architecture of your system
+What went well
+What went wrong
+What you would change if starting over
+Project size (classes, methods, components, etc.)
+Distribution of effort across layers
+Time spent on various tasks
+Design smells or strong design decisions
+Outstanding bugs or technical debt
+Unexpected technical challenges
+Use of techniques covered in the course (TDD, scrums, etc.)
+How the project evolved from Iteration 0 vision
+Lessons learned about teamwork and large projects
